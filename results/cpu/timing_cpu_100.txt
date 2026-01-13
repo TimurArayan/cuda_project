@@ -1,0 +1,6 @@
+Nx           = 100
+Steps        = 9009
+Total time   = 0.0993778 s
+RHS total    = 0.0878401 s
+RHS avg      = 9.75026e-06 s
+Step avg     = 1.10309e-05 s

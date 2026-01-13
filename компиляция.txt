@@ -1,0 +1,25 @@
+gpu
+
+nvcc -O2 ^
+ -std=c++17 ^
+ -rdc=true ^
+ -gencode arch=compute_89,code=sm_89 ^
+ -gencode arch=compute_89,code=compute_89 ^
+ main.cpp solver.cpp time_integrator.cpp rhs_full.cpp ^
+ boundary.cpp compute_dt.cpp physics.cpp initial_condition.cpp ^
+ pin.cpp io.cpp solution.cpp ^
+ reconstruction_cuda.cu flux_cuda.cu rhs_cuda.cu ^
+ -o solver_gpu.exe
+
+
+ cpu
+ 
+ cl /O2 /std:c++17 ^
+ main.cpp solver.cpp time_integrator.cpp rhs_full.cpp ^
+ boundary.cpp compute_dt.cpp flux.cpp ^
+ initial_condition.cpp io.cpp physics.cpp ^
+ pin.cpp reconstruction.cpp rhs.cpp ^
+ solution.cpp ^
+ /Fe:solver_cpu.exe
+
+ 

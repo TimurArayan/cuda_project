@@ -1,0 +1,6 @@
+Nx           = 5000
+Steps        = 454907
+Total time   = 208.978 s
+RHS total    = 199.089 s
+RHS avg      = 0.000437648 s
+Step avg     = 0.000459385 s

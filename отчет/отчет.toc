@@ -1,0 +1,38 @@
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Постановка задачи}{2}{}%
+\contentsline {subsection}{\numberline {1.1}Математическая модель}{2}{}%
+\contentsline {subsection}{\numberline {1.2}Численный метод}{2}{}%
+\contentsline {section}{\numberline {2}Реализация на CPU}{4}{}%
+\contentsline {subsection}{\numberline {2.1}Алгоритм вычислений}{4}{}%
+\contentsline {subsection}{\numberline {2.2}Архитектура программы}{4}{}%
+\contentsline {subsection}{\numberline {2.3}Программная реализация}{4}{}%
+\contentsline {subsection}{\numberline {2.4}Анализ производительности и вычислительной сложности}{6}{}%
+\contentsline {section}{\numberline {3}Реализация на CUDA}{7}{}%
+\contentsline {subsection}{\numberline {3.1}Трансформация вычислительных алгоритмов}{7}{}%
+\contentsline {subsubsection}{\numberline {3.1.1}Параллельная реконструкция MUSCL}{7}{}%
+\contentsline {subsubsection}{\numberline {3.1.2}Параллельное вычисление численных потоков}{8}{}%
+\contentsline {subsubsection}{\numberline {3.1.3}Сборка правой части системы}{8}{}%
+\contentsline {subsection}{\numberline {3.2}Организация вызовов и управление памятью}{9}{}%
+\contentsline {subsection}{\numberline {3.3}Анализ производительности GPU-реализации}{9}{}%
+\contentsline {section}{\numberline {4}Сравнение производительности CPU и GPU}{10}{}%
+\contentsline {subsection}{\numberline {4.1}Среда выполнения и параметры тестирования}{10}{}%
+\contentsline {subsection}{\numberline {4.2}Методика измерений}{10}{}%
+\contentsline {subsection}{\numberline {4.3}Результаты сравнения производительности}{10}{}%
+\contentsline {section}{\numberline {5}Аналитическая оценка ожидаемого ускорения, сопоставление аналитической модели с экспериментом}{13}{}%
+\contentsline {subsection}{\numberline {5.1}Сложность одного временного шага схемы RK3}{13}{}%
+\contentsline {subsection}{\numberline {5.2}Сложность вычисления полной правой части}{13}{}%
+\contentsline {paragraph}{Вычислительная стоимость в одном узле}{13}{}%
+\contentsline {subsection}{\numberline {5.3}Подсчёт элементарных арифметических операций}{14}{}%
+\contentsline {subsubsection}{\numberline {5.3.1}Наложение граничных условий}{14}{}%
+\contentsline {paragraph}{Вспомогательные функции}{14}{}%
+\contentsline {paragraph}{Левое граничное условие}{14}{}%
+\contentsline {paragraph}{Правое граничное условие}{15}{}%
+\contentsline {paragraph}{Итог}{15}{}%
+\contentsline {subsubsection}{\numberline {5.3.2}Вычисления во внутренних узлах сетки}{15}{}%
+\contentsline {paragraph}{Реконструкция MUSCL}{15}{}%
+\contentsline {paragraph}{Численные потоки (схема Русанова)}{16}{}%
+\contentsline {paragraph}{Сборка правой части}{16}{}%
+\contentsline {paragraph}{Итоговая оценка}{16}{}%
+\contentsline {subsection}{\numberline {5.4}Полная вычислительная сложность шага}{16}{}%
+\contentsline {subsection}{\numberline {5.5}Сравнение с экспериментальными данными}{17}{}%
+\contentsline {section}{\numberline {6}Выводы}{19}{}%
