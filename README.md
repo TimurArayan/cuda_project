@@ -32,32 +32,59 @@
 
 ---
 
-## Компиляция
+## Компиляция и запуск
 
-### CPU (MSVC)
+Для сборки проекта требуются установленные компиляторы **cl** (MSVC) и **nvcc** (NVIDIA CUDA).
+
+### 1. Компиляция
+
+**CPU-версия (Microsoft Visual C++):**
+
+Откройте *Developer Command Prompt for Visual Studio* и выполните:
+
+```bat
 cl /O2 /std:c++17 ^
  main.cpp solver.cpp time_integrator.cpp rhs_full.cpp ^
  boundary.cpp compute_dt.cpp physics.cpp ^
  initial_condition.cpp io.cpp pin.cpp ^
  reconstruction.cpp rhs.cpp solution.cpp ^
  /Fe:solver_cpu.exe
+```
 
-### CPU
- nvcc -O2 ^
- -std=c++17 ^
- -rdc=true ^
- -gencode arch=compute_89,code=sm_89 ^
+**GPU-версия (CUDA):**
+
+Откройте *Developer Command Prompt for Visual Studio* и выполните:
+
+```bat
+nvcc -O2 -std=c++17 -rdc=true ^
+ -gencode arch=compute_75,code=sm_75 ^
  main.cpp solver.cpp time_integrator.cpp rhs_full.cpp ^
  boundary.cpp compute_dt.cpp physics.cpp initial_condition.cpp ^
  pin.cpp io.cpp solution.cpp ^
  reconstruction_cuda.cu flux_cuda.cu rhs_cuda.cu ^
  -o solver_gpu.exe
+```
 
- ## Запуск
- solver_cpu.exe или solver_gpu.exe
+**Примечание по архитектуре GPU:**
+
+- `sm_75` — RTX 20xx  
+- `sm_86` — RTX 30xx  
+- `sm_89` — RTX 40xx  
+
+При необходимости замените значение `sm_xx` на архитектуру вашей видеокарты.
+
+---
+
+### 2. Запуск
+
+```bat
+solver_cpu.exe
+solver_gpu.exe
+```
 
 
- ## Экспериментальные данные и результаты
+
+## Экспериментальные данные и результаты
 
 Результаты экспериментальных измерений времени выполнения CPU- и GPU-версий
 сохранены в директории `results/`.
