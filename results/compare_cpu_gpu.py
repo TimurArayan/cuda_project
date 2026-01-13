@@ -28,7 +28,6 @@ gpu = collect_results(GPU_DIR, "timing_gpu")
 
 Nx_list = sorted(set(cpu.keys()) & set(gpu.keys()))
 
-# arrays
 cpu_step = []
 gpu_step = []
 cpu_rhs  = []
@@ -47,7 +46,7 @@ for Nx in Nx_list:
     speedup_step.append(cpu[Nx]["Step avg"] / gpu[Nx]["Step avg"])
     speedup_rhs.append(cpu[Nx]["RHS avg"]  / gpu[Nx]["RHS avg"])
 
-# ===== PLOTS =====
+
 
 plt.figure()
 plt.plot(Nx_list, speedup_step, marker="o", label="Ускорение по шагу")
@@ -71,7 +70,7 @@ plt.legend()
 plt.tight_layout()
 plt.savefig("rhs_time_cpu_gpu.png", dpi=200)
 
-# ===== TABLE (LaTeX-friendly) =====
+
 print("\nLaTeX table:")
 print(r"\begin{tabular}{|c|c|c|c|}")
 print(r"\hline")

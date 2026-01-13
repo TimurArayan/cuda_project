@@ -18,7 +18,6 @@ void compute_rhs(
     std::vector<double> UR(2*(Nx+1));
     std::vector<double> F(2*(Nx+1));
 
-    // ghost cells
     U_ext[0] = ghostL[0];
     U_ext[1] = ghostL[1];
     U_ext[2*(Nx+1)]   = ghostR[0];
@@ -29,21 +28,21 @@ void compute_rhs(
         U_ext[2*(i+1)+1] = U[2*i+1];
     }
 
-    // MUSCL
+  
     muscl_reconstruct(U_ext.data(), UL.data(), UR.data(), Nx);
 
-    // потоки
+
     for(int i=0;i<=Nx;i++){
         rusanov_flux(&UL[2*i], &UR[2*i], &F[2*i]);
     }
 
-    // divergence
+    
     for(int i=0;i<Nx;i++){
         rhs[2*i]   = -(F[2*(i+1)]   - F[2*i])   / dx;
         rhs[2*i+1] = -(F[2*(i+1)+1] - F[2*i+1]) / dx;
     }
 
-    // источник
+    
     for(int i=0;i<Nx;i++){
         rhs[2*i+1] -= KR * U[2*i+1] / U[2*i];
     }

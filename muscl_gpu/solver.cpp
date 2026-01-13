@@ -20,24 +20,22 @@ Solution solve()
     double rhs_time_total = 0.0;
     int n_steps = 0;
 
-    // ---------------- CUDA timing ----------------
     cudaEvent_t rhs_start, rhs_stop;
     cudaEventCreate(&rhs_start);
     cudaEventCreate(&rhs_stop);
 
-    // ---------------- CUDA RHS context ----------------
     RhsCudaContext rhs_ctx;
     rhs_cuda_init(rhs_ctx, Nx);
 
     auto t_total_start = clock::now();
 
-    // ---------------- grid ----------------
+
     Solution sol;
     sol.x.resize(Nx);
     for (int i = 0; i < Nx; ++i)
         sol.x[i] = i * dx;
 
-    // ---------------- state ----------------
+    
     State state = make_initial_state(sol.x.data(), Nx);
     compute_initial_conditions(sol.x.data(), Nx, state.U, state.Pc);
 
@@ -45,7 +43,7 @@ Solution solve()
     int it = 0;
     const int save_every = 100;
 
-    // ================= TIME LOOP =================
+   
     while (t < t_end)
     {
         if (it % save_every == 0)
@@ -71,7 +69,7 @@ Solution solve()
         if (t + dt > t_end)
             dt = t_end - t;
 
-        // -------- RK3 + RHS timing --------
+       
         cudaEventRecord(rhs_start);
         rk3_step(state, rhs_ctx, t, dx, dt);
         cudaEventRecord(rhs_stop);
@@ -97,7 +95,7 @@ Solution solve()
         }
     }
 
-    // ---------------- cleanup ----------------
+
     rhs_cuda_free(rhs_ctx);
     cudaEventDestroy(rhs_start);
     cudaEventDestroy(rhs_stop);
@@ -106,7 +104,7 @@ Solution solve()
     double total_time =
         std::chrono::duration<double>(t_total_end - t_total_start).count();
 
-    // ---------------- save timing ----------------
+    
     std::ofstream f("timing_gpu.txt");
     f << "Nx           = " << Nx << "\n";
     f << "Steps        = " << n_steps << "\n";

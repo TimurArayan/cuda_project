@@ -12,7 +12,7 @@ void rk3_step(
     static double U2[2*Nx];
     double kPc, Pc1, Pc2;
 
-    // ---------- stage 1 ----------
+    
     compute_rhs_full(state, t, dx, kU, kPc);
 
     for(int i = 0; i < 2*Nx; ++i)
@@ -21,7 +21,7 @@ void rk3_step(
 
     State s1{U1, Pc1};
 
-    // ---------- stage 2 ----------
+   
     compute_rhs_full(s1, t + dt, dx, kU, kPc);
 
     for(int i = 0; i < 2*Nx; ++i)
@@ -32,7 +32,6 @@ void rk3_step(
 
     State s2{U2, Pc2};
 
-    // ---------- stage 3 ----------
     compute_rhs_full(s2, t + 0.5 * dt, dx, kU, kPc);
 
     for(int i = 0; i < 2*Nx; ++i)

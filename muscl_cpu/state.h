@@ -1,6 +1,6 @@
 #pragma once
 
 struct State {
-    double* U;   // [2*Nx]
+    double* U;   
     double Pc;
 };

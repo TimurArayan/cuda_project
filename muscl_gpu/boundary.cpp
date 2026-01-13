@@ -15,18 +15,18 @@ void inlet_from_pressure(
     double u_int, c_int;
     wave_speed(A_int, Q_int, u_int, c_int);
 
-    // приходящая характеристика (ТОЧНО как в Python)
+   
     double Wminus = u_int - 4.0 * c_int;
 
-    // давление -> площадь
+ 
     double A_in =
         std::pow(std::sqrt(A0) + (Pin - Pext) / beta, 2.0);
     A_in = std::max(A_in, 1e-12);
 
-    // скорость волны на входе — ТОЧНО ТАК ЖЕ
+    
     double c_in = std::sqrt((beta / (2.0 * rho)) * std::sqrt(A_in));
 
-    // восстановление скорости
+  
     double u_in = Wminus + 4.0 * c_in;
 
     ghostL[0] = A_in;

@@ -18,22 +18,18 @@ Solution solve()
 {
     using clock = std::chrono::high_resolution_clock;
 
-    // =========================
-    // TIMING INIT
-    // =========================
+ 
     double rhs_time_total = 0.0;
     int n_steps = 0;
 
 
     auto t_total_start = clock::now();
 
-    // ---------- сетка ----------
     Solution sol;
     sol.x.resize(Nx);
     for (int i = 0; i < Nx; ++i)
         sol.x[i] = i * dx;
 
-    // ---------- состояние ----------
     State state = make_initial_state(sol.x.data(), Nx);
     compute_initial_conditions(sol.x.data(), Nx, state.U, state.Pc);
 
@@ -68,7 +64,7 @@ Solution solve()
             dt = t_end - t;
 
 
-        // ВЫПОЛНЕНИЕ ШАГА (RK3) + ЗАМЕР ВРЕМЕНИ
+     
         auto t_rhs_start = clock::now();
         rk3_step(state, t, dx, dt);
         auto t_rhs_end = clock::now();
@@ -102,9 +98,7 @@ Solution solve()
     cudaEventDestroy(rhs_stop);
 #endif
 
-    // =========================
-    // SAVE TIMING
-    // =========================
+
 #ifdef USE_CUDA
     const char* fname = "timing_gpu.txt";
 #else

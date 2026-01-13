@@ -5,7 +5,6 @@
 
 static const double mmHg_to_Pa = 133.322;
 
-// табличные данные (из Python)
 static const std::vector<double> times = {
     0.0, 0.038, 0.069, 0.101, 0.134, 0.166, 0.175, 0.185, 0.2,
     0.219, 0.242, 0.268, 0.299, 0.322, 0.344, 0.361, 0.372,
@@ -28,12 +27,12 @@ double Pin(double t)
     const double diastolic = 76.6;
 
     double period = 60.0 / heart_rate;
-    double tau = std::fmod(t, period) / period;   // [0,1)
+    double tau = std::fmod(t, period) / period;   
     double tau_scaled = tau * 0.8 - 0.2;
     if (tau_scaled < 0.0)
         tau_scaled += 0.8;
 
-    // линейная интерполяция
+    
     auto it = std::upper_bound(times.begin(), times.end(), tau_scaled);
     int i = std::max(1, int(it - times.begin())) - 1;
 
@@ -44,7 +43,6 @@ double Pin(double t)
 
     double p_std = p0 + (p1 - p0) * (tau_scaled - t0) / (t1 - t0);
 
-    // масштабирование под нужные давления
     double std_sys = 120.0;
     double std_dias = 80.0;
     double p = diastolic + (p_std - std_dias)

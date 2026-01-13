@@ -7,7 +7,6 @@
 #include <algorithm>
 
 
-// ---- интеграция давления ----
 static void integrate_pressure(
     double Q,
     const double* x,
@@ -28,7 +27,6 @@ static void integrate_pressure(
     }
 }
 
-// ---- основная функция ----
 void compute_initial_conditions(
     const double* x,
     int Nx,
@@ -38,19 +36,19 @@ void compute_initial_conditions(
 {
     std::vector<double> P(Nx);
 
-    // --- начальная догадка (как в Python) ---
+    
     double Pin0 = Pin(0.0);
     double Q = Pin0 / (R1 + R2);
     Pc = Pin0;
 
-    // --- простой Newton (5 итераций, как у тебя) ---
+   
     for (int it = 0; it < 20; ++it) {
         integrate_pressure(Q, x, Nx, P);
 
         double F1 = Q - (Pc - P_venous) / R2;
         double F2 = P.back() - (Pc + R1 * Q);
 
-        // численные производные
+        
         double eps = 1e-6 * std::max(1.0, std::abs(Q));
 
         double Qe = Q + eps;
@@ -66,7 +64,6 @@ void compute_initial_conditions(
         double dF1dPc = -1.0 / R2;
         double dF2dPc = -1.0;
 
-        // решаем 2×2
         double det = dF1dQ * dF2dPc - dF1dPc * dF2dQ;
 
         if (std::abs(det) < 1e-14) break;
@@ -78,7 +75,6 @@ void compute_initial_conditions(
         Pc += dPc;
     }
 
-    // --- финальное давление и поля ---
     integrate_pressure(Q, x, Nx, P);
 
     for (int i = 0; i < Nx; ++i) {

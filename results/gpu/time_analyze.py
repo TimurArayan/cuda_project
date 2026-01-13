@@ -17,7 +17,7 @@ def parse_timing_file(fname):
     return Nx, rhs_avg, step_avg
 
 
-# ---------- чтение всех файлов ----------
+
 files = sorted(glob.glob("timing_gpu_*.txt"),
                key=lambda s: int(re.search(r"\d+", s).group()))
 
@@ -30,12 +30,12 @@ for f in files:
     Nx, rhs, step = parse_timing_file(f)
 
     Nx_list.append(Nx)
-    rhs_ms.append(rhs * 1e3)                 # сек → мс
+    rhs_ms.append(rhs * 1e3)              
     step_ms.append(step * 1e3)
     other_ms.append((step - rhs) * 1e3)
 
 
-# ---------- график ----------
+
 plt.figure()
 plt.plot(Nx_list, rhs_ms, label="RHS")
 plt.plot(Nx_list, other_ms, label="Прочие операции")
@@ -50,7 +50,6 @@ plt.savefig("gpu_plot.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 
-# ---------- LaTeX-таблица ----------
 print("\nLaTeX таблица:\n")
 print(r"\begin{tabular}{|c|c|c|c|}")
 print(r"\hline")
